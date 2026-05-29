@@ -34,7 +34,6 @@ rm -f $(ls /boot/config/plugins/tailscale-cli/tailscale-package/tailscale_*.tgz 
 #Install/Update Tailsale
 if [ ! -z "$(pgrep --ns $$ tailscaled)" ]; then
   logger "tailscale-cli: Stopping Tailscale"
-  tailscale down 2>/dev/null
   kill -SIGTERM $(pgrep --ns $$ tailscaled) 2>/dev/null
 fi
 tar -C /usr/local/sbin --strip-components=1 -xf /boot/config/plugins/tailscale-cli/tailscale-package/tailscale_${TAILSCALE_VERSION}_amd64.tgz tailscale_${TAILSCALE_VERSION}_amd64/tailscaled tailscale_${TAILSCALE_VERSION}_amd64/tailscale
